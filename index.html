@@ -110,13 +110,13 @@ h3{margin:0 0 10px;font:700 14px/1.35 var(--disp)}
 .bar.gold i{background:linear-gradient(90deg,#ff9d2e,#ffe4a6)}
 
 /* floating tab bar with a sliding lens */
-.nav{z-index:20;left:50%;bottom:calc(var(--sab) + 10px);transform:translateX(-50%);width:calc(100% - 20px);max-width:452px;height:68px;border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center}
+.nav{z-index:20;left:50%;bottom:calc(var(--sab) + 10px);transform:translateX(-50%);width:calc(100% - 20px);max-width:452px;height:68px;border-radius:30px;display:grid;grid-template-columns:repeat(6,1fr);align-items:center}
 .nav.glass{position:fixed;background:linear-gradient(180deg,rgba(62,50,126,.5),rgba(22,18,58,.62));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
 .nav button{position:relative;z-index:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--mut);transition:color .2s}
 .nav button span{display:grid;place-items:center;width:26px;height:26px}
 .nav button svg{width:23px;height:23px}
 .nav button.on{color:var(--tx)}
-.lens{position:absolute;top:6px;left:0;height:56px;width:calc(20% - 8px);margin:0 4px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.34,1.45,.5,1)}
+.lens{position:absolute;top:6px;left:0;height:56px;width:calc(16.666% - 8px);margin:0 4px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.34,1.45,.5,1)}
 .nav .mid .orb{width:54px;height:54px;margin-top:-30px;border-radius:50%;background:radial-gradient(circle at 35% 26%,#fff6d2,#ffc65c 45%,#d0770f);color:#3a1e00;box-shadow:0 8px 22px rgba(255,182,61,.45),inset 0 -3px 8px rgba(120,60,0,.4)}
 .nav .mid svg{width:28px;height:28px;stroke-width:2.4}
 .dot{position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--ruby);box-shadow:0 0 8px var(--ruby);display:none}
@@ -323,6 +323,75 @@ claude-share{display:flex;justify-content:center;--claude-color:#f6f4ff;--claude
 .welcome li svg{flex:none;width:36px;height:36px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* upgrade: modes, hand-turned wheel, extras */
+.seg.modes button{font-size:13px;padding:0 2px}
+.gauge{width:min(74vw,278px,36vh);touch-action:none;cursor:grab}
+.gauge:active{cursor:grabbing}
+.gauge.mini{width:100%;min-width:0;margin:0}
+.gauge.mini .core{inset:23%;gap:0}
+.gauge.mini .core svg{width:34px;height:34px}
+.gauge.mini .core .pct{font-size:12px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.field3{min-width:0;padding:9px 5px 7px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.field3.on{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(255,198,92,.25)}
+.fname{display:block;width:100%;margin-top:6px;font-weight:700;font-size:11.5px;line-height:1.2;overflow-wrap:anywhere}
+.fname small{display:block;color:var(--gold);font-size:10px}
+.trio{display:flex;justify-content:center;gap:2px}
+.core .trio.n2 svg{width:36px;height:36px}
+.core .trio.n3 svg{width:31px;height:31px}
+.hint{text-align:center;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0 0 10px;font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{flex:none;width:9px;height:9px;border-radius:50%}
+#goBtn{margin-bottom:12px}
+.tile.sel.c1{box-shadow:0 0 0 2px #58b6ff,0 0 18px rgba(88,182,255,.45)}
+.tile.sel.c0{box-shadow:0 0 0 2px var(--jade),0 0 18px rgba(57,230,173,.45)}
+.opts .arcsrow{margin-top:10px;gap:7px}
+.opts .arcsrow .chip{min-width:42px}
+.meter{display:flex;gap:12px;align-items:center}
+.jring{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#19163d 76%,transparent 78%),conic-gradient(var(--ruby) var(--k),rgba(255,255,255,.14) 0)}
+.jring svg{width:36px;height:36px}
+.jring.hot{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 10px var(--ruby))}}
+.tokens{flex-wrap:wrap;gap:4px;margin-top:5px}
+.tokens i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.17)}
+.tokens i.on{background:var(--ice);box-shadow:0 0 8px var(--ice)}
+.offer{display:flex;align-items:center;gap:10px}
+.offer>svg{flex:none;width:46px;height:46px}
+.freebtn{margin:0 0 12px}
+.bonusban{text-align:center}
+.freecount{text-align:center;font-size:38px;font-weight:700;margin-bottom:6px}
+.tile.xm{justify-content:center}
+.tile.xm b{font-size:19px;color:var(--rc)}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.odds div{min-width:0;padding:7px 2px;border-radius:12px;text-align:center;background:color-mix(in srgb,var(--rc) 17%,transparent)}
+.odds b{display:block;color:var(--rc);font-size:13px}
+.odds span{font-size:11.5px}
+.odds div:last-child{grid-column:span 2}
+
+/* cow crossing */
+#roadView{position:relative;height:230px;overflow:hidden;margin-bottom:12px;border-radius:22px;background:#24243f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#road{position:relative;display:flex;width:max-content;height:100%;transition:transform .35s ease}
+#road.jump,.cow.jump{transition:none}
+.curb{flex:none;height:100%;background:repeating-linear-gradient(0deg,#2f8f66 0 22px,#297f5a 22px 44px);border-right:6px solid #cfd3e6}
+.curb.end{display:grid;place-items:center;border-right:0;border-left:6px solid #cfd3e6}
+.curb.end>svg{width:52px;height:52px}
+.lane{position:relative;flex:none;width:76px;height:100%;border-right:2px dashed rgba(255,255,255,.22)}
+.hole{position:absolute;left:50%;top:56%;width:58px;height:58px;margin:-29px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(0,0,0,.38);box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.lane.passed .hole{background:rgba(57,230,173,.26);box-shadow:inset 0 0 0 3px var(--jade)}
+.cow{position:absolute;top:calc(56% - 36px);left:0;z-index:2;width:68px;height:68px;transition:transform .3s cubic-bezier(.3,1.35,.5,1)}
+.cow svg{width:100%;height:100%}
+.cow.hop svg{animation:hop .3s}
+@keyframes hop{50%{transform:translateY(-18px) scale(1.07)}}
+.cow.dead svg{animation:fly .75s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fly{to{transform:translate(36px,-150px) rotate(640deg) scale(.45);opacity:0}}
+.car{position:absolute;top:0;z-index:3;width:46px;height:84px;pointer-events:none}
+.car svg{width:100%;height:100%}
+.barrier{position:absolute;left:7px;right:7px;top:30%;height:11px;border-radius:5px;background:repeating-linear-gradient(45deg,#ffc65c 0 8px,#2a1600 8px 16px);animation:drop .25s}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}}
+#cashBtn{margin-top:9px}
+#cowInfo{gap:6px}
 </style>
 </head>
 <body>
@@ -342,6 +411,7 @@ claude-share{display:flex;justify-content:center;--claude-color:#f6f4ff;--claude
     <section class="screen" id="s-upg"></section>
     <section class="screen" id="s-games"></section>
     <section class="screen" id="s-bonus"></section>
+    <section class="screen" id="s-acc"></section>
   </main>
   <nav class="nav glass" id="nav" aria-label="Разделы">
     <i class="lens" id="lens"></i>
@@ -350,6 +420,7 @@ claude-share{display:flex;justify-content:center;--claude-color:#f6f4ff;--claude
     <button data-tab="upg" class="mid"><span class="orb" data-ico="up"></span>Апгрейд</button>
     <button data-tab="games"><span data-ico="rocket"></span>Игры</button>
     <button data-tab="bonus"><span data-ico="gift"></span>Бонусы<em class="dot" id="dot"></em></button>
+    <button data-tab="acc"><span>👤</span>Аккаунт</button>
   </nav>
 </div>
 
@@ -384,7 +455,7 @@ const calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: red
 const group=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
 function trim(x,d){let s=x.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
 function fmt(m){
-  const t=m/1000;
+  const t=S.set.cur==='stars'?m/10:m/1000;
   if(t>=1e6)return trim(t/1e6,2)+'M';
   if(t>=1000)return group(Math.floor(t));
   if(t>=100)return trim(Math.floor(t*10)/10,1);
@@ -392,7 +463,7 @@ function fmt(m){
   if(t<1&&/^\d+\.\d$/.test(s))s+='0';
   return s;
 }
-const fmtBal=m=>m<100000?(m/1000).toFixed(3):fmt(m);
+const fmtBal=m=>S.set.cur!=='stars'&&m<100000?(m/1000).toFixed(3):fmt(m);
 
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 function yesterKey(){const d=new Date();d.setDate(d.getDate()-1);return dayKey(d);}
@@ -410,7 +481,9 @@ function fresh(){
     ny:{season:'',pts:0,acc:0,got:[]},xp:0,lvl:1,keys:{neon:0,ny:0},promo:[],
     stats:{cases:0,upg:0,upgW:0,best:0,crashBest:0,wag:0},
     set:{sfx:true,music:true,vib:true,fast:false},
-    hist:[],mines:null,crashPend:0,upg:{mode:'bal',amt:50,mult:2,target:null},drops:[]};
+    hist:[],mines:null,cow:null,crashPend:0,drops:[],
+    upg:{mode:'bal',amt:50,mult:2,kind:'one',parts:1,bonus:true,jack:true,ins:false,rot:180,frot:[180,180,180],tg:[],f:[20,20,20],ftg:[null,null,null],
+      free:null,freeq:[],offer:0,rfree:[],meter:{b:0,id:null},tok:{n:0,pool:0}}};
 }
 /* a damaged save must never crash the game, so every field is checked against a fresh one */
 function load(){
@@ -517,6 +590,12 @@ const AU=(()=>{
       for(let i=0;i<24;i++){const d=Math.random()*Math.random()*.55,f=3000+Math.random()*6500;osc(g,'sine',f,t+d,.12,amp(g,t+d,.015+Math.random()*.045,.001,.03+Math.random()*.09));hiss(g,t+d,.02,filt(g,'bandpass',f,9,amp(g,t+d,.4,.0005,.018)));}},
     boom(g,t){osc(g,'sine',130,t,.7,amp(g,t,.7,.003,.65),32);const lp=filt(g,'lowpass',2600,.6,amp(g,t,.6,.002,.5));lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(140,t+.5);hiss(g,t,.56,lp);},
     launch(g,t){SFX.whoosh(g,t);osc(g,'sawtooth',60,t,.5,filt(g,'lowpass',500,.7,amp(g,t,.17,.05,.45)),220);},
+    hop(g,t){osc(g,'sine',380,t,.11,amp(g,t,.2,.004,.1),820);hiss(g,t,.03,filt(g,'bandpass',1500,1,amp(g,t,.12,.001,.03)));},
+    moo(g,t){const lp=filt(g,'lowpass',520,4,amp(g,t+.05,.34,.09,.62));lp.frequency.setValueAtTime(380,t);lp.frequency.linearRampToValueAtTime(950,t+.28);lp.frequency.linearRampToValueAtTime(330,t+.75);
+      osc(g,'sawtooth',128,t+.05,.3,lp,158);osc(g,'sawtooth',158,t+.35,.42,lp,98);},
+    horn(g,t){[0,.19].forEach(d=>[392,494].forEach(f=>osc(g,'square',f,t+d,.15,filt(g,'lowpass',2200,.7,amp(g,t+d,.075,.008,.15)))));},
+    crash(g,t){osc(g,'sine',140,t,.4,amp(g,t,.6,.002,.36),38);const lp=filt(g,'lowpass',3200,.7,amp(g,t,.55,.001,.3));hiss(g,t,.32,lp);coin(g,t+.06,620,.7);coin(g,t+.13,480,.6);},
+    brake(g,t){const f=filt(g,'bandpass',3100,9,amp(g,t,.5,.03,.34));f.frequency.setValueAtTime(3300,t);f.frequency.exponentialRampToValueAtTime(1900,t+.36);hiss(g,t,.38,f);},
     deny(g,t){[0,.11].forEach(d=>osc(g,'square',150,t+d,.08,filt(g,'lowpass',750,.7,amp(g,t+d,.14,.003,.08))));}
   };
 
@@ -674,7 +753,7 @@ const ICON={
   bauble:f=>`<circle cx="32" cy="9" r="4.5" fill="none" stroke="#ffc65c" stroke-width="2.5"/><rect x="26" y="11" width="12" height="9" rx="2" fill="url(#g-gold)"/><circle cx="32" cy="39" r="22" fill="${f}"/><path d="M11 35c7-6 13 6 21 0s14 6 21 0" stroke="#fff" stroke-width="3.5" fill="none"/><ellipse cx="23" cy="29" rx="4" ry="6" fill="#fff" opacity=".6" transform="rotate(40 23 29)"/>`,
   globe:f=>`<circle cx="32" cy="29" r="24" fill="${f}" opacity=".85"/><path d="M32 13l9 12h-5l8 11H20l8-11h-5z" fill="#14845c"/><rect x="29" y="36" width="6" height="8" fill="#7a3f17"/><g fill="#fff"><circle cx="17" cy="24" r="2"/><circle cx="46" cy="21" r="2.3"/><circle cx="44" cy="40" r="1.7"/><circle cx="20" cy="39" r="1.7"/><circle cx="35" cy="9" r="1.5"/></g><path d="M14 46h36l5 14H9z" fill="url(#g-gold)"/>`
 };
-function art(shape,pal){return `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[shape](`url(#g-${pal})`)}</svg>`;}
+function art(shape,pal){return `<svg viewBox="0 0 64 64" aria-hidden="true">${shape[0]==='~'?`<text x="32" y="50" font-size="50" text-anchor="middle">${shape.slice(1)}</text>`:ICON[shape](`url(#g-${pal})`)}</svg>`;}
 
 const UI={
   coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7c.7 3.4 1.6 4.3 5 5-3.4.7-4.3 1.6-5 5-.7-3.4-1.6-4.3-5-5 3.4-.7 4.3-1.6 5-5z" fill="currentColor" stroke="none"/>',
@@ -714,7 +793,7 @@ const ITEMS=[
   ['bauble','Ёлочный шар',800,'bauble','ruby',1],['globe','Снежный шар',3000,'globe','ice',1],['xstar','Звезда на ёлку',12000,'star','gold',1],
   ['idiam','Ледяной бриллиант',24000,'diamond','ice',1],['idragon','Яйцо ледяного дракона',60000,'egg','ice',1],
   ['polar','Полярная вспышка',300000,'nova','ice',1],['aurora','Северное сияние',1500000,'crystal','jade',1]
-].map(([id,name,v,shape,pal,ev])=>({id,name,v,shape,pal,ev:!!ev}));
+].concat([['tg_heart','Сердечко',150,'~💝','gold'],['tg_bear','Мишка',150,'~🧸','gold'],['tg_box','Подарок-коробка',250,'~🎁','gold'],['tg_rose','Роза',250,'~🌹','gold'],['tg_cake','Торт',500,'~🎂','gold'],['tg_bouq','Букет',500,'~💐','gold'],['tg_rock','Ракета Telegram',500,'~🚀','gold'],['tg_champ','Шампанское',500,'~🍾','gold'],['tg_tcup','Кубок Telegram',1000,'~🏆','gold'],['tg_tring','Кольцо с бриллиантом',1000,'~💍','gold'],['tg_tgem','Самоцвет',1000,'~💎','gold'],['tg_pepe','Плюшевый Пепе',1500000,'~🐸','gold']]).map(([id,name,v,shape,pal,ev])=>({id,name,v,shape,pal,ev:!!ev}));
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const RARS=[[50,'Обычный','#b9c2d8'],[300,'Необычный','#5fe0a8'],[2000,'Редкий','#58b6ff'],[12000,'Эпический','#b57cff'],[80000,'Легендарный','#ffc65c'],[600000,'Мифический','#ff4f7b'],[Infinity,'Божественный','#ff9ad5']];
 const rarOf=v=>RARS.findIndex(r=>v<r[0]);
@@ -913,8 +992,8 @@ function quest(k,n=1){rollDay();S.q.p[k]=(S.q.p[k]||0)+n;}
 
 /* header and tabs */
 let userName='',tab='farm';
-const TABS=['farm','cases','upg','games','bonus'];
-const RENDER={farm:renderFarm,cases:renderCases,upg:renderUpg,games:renderGames,bonus:renderBonus};
+const TABS=['farm','cases','upg','games','bonus','acc'];
+const RENDER={farm:renderFarm,cases:renderCases,upg:renderUpg,games:renderGames,bonus:renderBonus,acc:renderAcc};
 function renderActive(){RENDER[tab]();}
 function go(t){
   tab=t;
@@ -1128,102 +1207,622 @@ function keepWin(){
 }
 
 /* upgrade */
-let sel=new Set(),upgBusy=false;
-const betStep=a=>a<100?10:a<500?50:a<2000?100:a<10000?500:a<100000?5000:50000;
+let sel=new Set(),upgBusy=false,upgToken=0,fsel=0,autoFree=false,drag=null;
+const betStep=a=>a<100?10:a<500?50:a<2000?100:a<10000?500:a<100000?5000:a<1000000?50000:a<10000000?500000:5000000;
 const stakeValue=()=>S.upg.mode==='bal'?S.upg.amt:Array.from(sel).reduce((a,u)=>{const x=itemByUid(u);return a+(x?BY[x.id].v:0);},0);
-const chanceOf=(st,v)=>Math.min(.8,.95*st/v*(evOn('luck')?1.05:1));
-const eligible=(st,v)=>st>=MIN_UP&&v>=st*1.19&&chanceOf(st,v)>=.01;
-const targetsFor=st=>{const ny=nyInfo().on;return ITEMS.filter(i=>(ny||!i.ev)&&eligible(st,i.v)).sort((a,b)=>a.v-b.v);};
-function autoTarget(list,st){
-  if(!list.length)return null;
-  const want=st*S.upg.mult;
-  return list.reduce((a,b)=>Math.abs(Math.log(b.v/want))<Math.abs(Math.log(a.v/want))?b:a).id;
+const TCOL=['#39e6ad','#58b6ff','#ffc65c'],BCOL='#c48bff',JCOL='#ff4f7b';
+const CR=2*Math.PI*128;
+const MAXP=.75,RAND_MAX=2000000;
+const pc=p=>{const x=p*100;return(x>=10?x.toFixed(1):x>=1?x.toFixed(2):x.toFixed(3))+'%';};
+const giftPool=()=>{const ny=nyInfo().on;return ITEMS.filter(i=>ny||!i.ev);};
+const gifts=()=>giftPool().slice().sort((a,b)=>a.v-b.v);
+const byMoney=(list,want)=>list.reduce((a,b)=>Math.abs(Math.log(b.v/want))<Math.abs(Math.log(a.v/want))?b:a);
+
+/*
+ * One wheel = a stake C aimed at one to three gifts.
+ * Money returned on average is split so that no combination of options pays more than the stake:
+ * direct win .89, bonus .16, jackpot .30, jackpot piggy bank .06 (taken out of the direct share).
+ */
+function jackGift(v){
+  let best=null;
+  for(const i of giftPool())if(i.v<=v*25&&i.v>=v*5&&(!best||Math.abs(Math.log(i.v/(v*20)))<Math.abs(Math.log(best.v/(v*20)))))best=i;
+  return best;
+}
+function wheelCalc(C,ids,flags){
+  const T=ids.map(id=>BY[id]),k=T.length;
+  const out={C,T,p:[],b:0,q:0,j:0,J:null,total:0,refund:0};
+  if(!k||C<=0)return out;
+  const min=Math.min(...T.map(t=>t.v)),x=Math.min(1,C/min);
+  let d=.89;
+  if(flags.bonus){d-=.16;out.b=clamp(.07+.09*x,.07,.14);out.q=Math.min(.6,.16*C/(10*out.b*min));}
+  if(flags.jack){out.J=jackGift(min);if(out.J){d-=.30;out.j=.30*C/out.J.v;}}
+  const X=T.reduce((a,t)=>a+C/(k*t.v),0);
+  if(flags.ins){out.refund=Math.floor(C*.2);d=Math.max(0,(d-.2*(1-out.b-out.j))/(1-.2*Math.min(1.2,X)));}
+  if(evOn('luck'))d*=1.05;
+  out.p=T.map(t=>d*C/(k*t.v));
+  out.total=out.p.reduce((a,c)=>a+c,0);
+  out.j=Math.max(0,Math.min(out.j,.97-out.total-out.b));
+  return out;
+}
+const dearEnough=w=>w.T.length>0&&w.C<=.84*w.T.length*Math.min(...w.T.map(t=>t.v))+1;
+const wheelOk=w=>w.total>=.009&&w.total<=MAXP+1e-6&&dearEnough(w);
+const blockLen=w=>w.total+w.b;
+/* the largest and smallest stake that keeps a wheel between 1% and 75% */
+function stakeRange(ids,flags){
+  const top=Math.max(...ids.map(id=>BY[id].v))*ids.length*1.6;
+  const solve=target=>{let lo=1,hi=top;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(wheelCalc(m,ids,flags).total<target)lo=m;else hi=m;}return hi;};
+  return[Math.max(10,Math.ceil(solve(.01))),Math.min(Math.floor(solve(MAXP)),Math.floor(.84*ids.length*Math.min(...ids.map(id=>BY[id].v))))];
+}
+
+/* sectors in turns: win arcs (bonus in the middle of the first one), jackpot opposite */
+function sectorsOf(w,parts,colorAt=0){
+  const out=[],bl=w.total/parts,first=bl+w.b,rest=Math.max(0,1-w.total-w.b-w.j),gap=rest/parts;
+  const jg=Math.floor((parts-1)/2);
+  let c=0;
+  const add=(len,k,col)=>{if(len>1e-7){out.push({a:c,len,k,col});c+=len;}};
+  for(let part=0;part<parts;part++){
+    const half=w.total/parts/2;
+    let used=0,done=part>0||!w.b;
+    w.p.forEach((p,i)=>{
+      let len=p/parts;
+      if(!done&&used+len>=half){
+        const head=half-used;
+        add(head,i,TCOL[(i+colorAt)%3]);add(w.b,'b',BCOL);add(len-head,i,TCOL[(i+colorAt)%3]);
+        done=true;
+      }else add(len,i,TCOL[(i+colorAt)%3]);
+      used+=len;
+    });
+    if(part===jg&&w.j){const g=Math.max(0,gap*.68);c+=g;add(w.j,'j',JCOL);c+=Math.max(0,gap-g);}
+    else c+=gap;
+  }
+  return{list:out,first};
+}
+const startAngle=(sec,rot)=>rot-sec.first*180;
+function arcsSvg(sec,rot,handles){
+  const a0=startAngle(sec,rot);
+  let h=sec.list.map(x=>{
+    /* a sliver under one degree is still drawn, so a tiny jackpot stays visible */
+    const len=Math.max(x.len,.0045)*CR;
+    return `<circle class="arc" cx="150" cy="150" r="128" fill="none" stroke="${x.col}" stroke-width="${x.k==='b'?30:24}" stroke-dasharray="${len.toFixed(2)} ${CR.toFixed(2)}" transform="rotate(${(a0+x.a*360-90).toFixed(2)} 150 150)"/>`;
+  }).join('');
+  if(handles){
+    h+=[a0,a0+sec.first*360].map(a=>{const r=a*Math.PI/180;return `<circle class="knob" cx="${(150+128*Math.sin(r)).toFixed(1)}" cy="${(150-128*Math.cos(r)).toFixed(1)}" r="15" fill="#fff" stroke="#ff9d2e" stroke-width="4"/>`;}).join('');
+  }
+  return h;
+}
+function wheelHtml(id,w,o){
+  const sec=w.T.length?sectorsOf(w,o.parts,o.color):null;
+  return `<div class="gauge${o.mini?' mini':''}" id="${id}" data-wheel="${o.index}">
+    <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="128" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="24"/>
+      <circle cx="150" cy="150" r="106" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-dasharray="1.5 ${(2*Math.PI*106/60-1.5).toFixed(2)}"/>
+      <g class="secs">${sec?arcsSvg(sec,o.rot,o.handles):''}</g>
+      <g class="needle"><path d="M150 50L130 2h40z" fill="url(#g-gold)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="core">${o.core}</div></div>`;
+}
+
+/* keeps the saved choices legal for the current stake */
+const kind=()=>S.upg.kind;
+const flagsNow=()=>({bonus:S.upg.bonus,jack:S.upg.jack,ins:S.upg.ins});
+function legal(ids,C){return wheelOk(wheelCalc(C,ids,flagsNow()));}
+function autoPick(C,n){
+  const f=flagsNow(),list=gifts().filter(i=>{const w=wheelCalc(C/n,[i.id],f);return wheelOk(w);});
+  if(!list.length)return[];
+  const m=S.upg.mult||2,wants=n===1?[C*m]:[C*m*.7,C*m*1.6,C*m*3.5],out=[];
+  wants.forEach(want=>{const free=list.filter(i=>!out.includes(i.id));if(free.length)out.push(byMoney(free,want).id);});
+  return out;
+}
+function normalize(){
+  const U=S.upg,inv=U.mode==='inv';
+  sel=new Set(Array.from(sel).filter(u=>itemByUid(u)).slice(0,5));
+  U.amt=clamp(Math.round(U.amt)||MIN_UP,MIN_UP,Math.max(MIN_UP,S.bal));
+  if(kind()==='random'){if(!inv)U.amt=Math.min(U.amt,RAND_MAX);return;}
+  if(kind()==='fields'){
+    if(inv){const st=stakeValue();U.f=[0,1,2].map(()=>Math.floor(st/3));}
+    else if(!Array.isArray(U.f)||U.f.length!==3||!U.f.every(v=>Number.isFinite(v)&&v>=10))U.f=[0,1,2].map(()=>Math.max(20,Math.round(U.amt/3)));
+    U.ftg=[0,1,2].map(i=>{
+      const C=U.f[i];let id=U.ftg[i];
+      if(id&&BY[id]&&C>=10&&!legal([id],C)){
+        if(!inv){const[a,b]=stakeRange([id],flagsNow());if(a<=b){U.f[i]=clamp(C,a,b);if(legal([id],U.f[i]))return id;}}
+        id=null;
+      }
+      if(!id||!BY[id]){const used=U.ftg.slice(0,i),list=gifts().filter(g=>legal([g.id],U.f[i])&&!used.includes(g.id));id=list.length?byMoney(list,U.f[i]*[1.8,2.6,4][i]).id:null;}
+      return id;
+    });
+    return;
+  }
+  const n=kind()==='three'?3:1,st=stakeValue();
+  let ids=(U.tg||[]).filter(id=>BY[id]).slice(-n);
+  if(st>=MIN_UP){
+    if(ids.length&&!legal(ids,st)){
+      if(!inv){const[a,b]=stakeRange(ids,flagsNow()),c=clamp(st,Math.max(a,MIN_UP),b);if(a<=b&&legal(ids,c))U.amt=c;else ids=[];}
+      else ids=[];
+    }
+    if(!ids.length){
+      ids=autoPick(st,n);
+      /* a stake too big for every gift is cut down to what the dearest gift can take */
+      if(!ids.length&&!inv){const top=gifts().slice(-n).map(g=>g.id),[,b]=stakeRange(top,flagsNow());U.amt=Math.min(st,b);ids=top;}
+    }
+  }else ids=[];
+  U.tg=ids;
+}
+function wheels(){
+  const U=S.upg,f=flagsNow();
+  if(kind()==='fields')return U.ftg.map((id,i)=>wheelCalc(U.f[i],id&&U.f[i]>=10?[id]:[],f));
+  return[wheelCalc(stakeValue(),U.tg,f)];
+}
+function costNow(W){return S.upg.mode==='inv'?stakeValue():W.reduce((a,w)=>a+(w.T.length?w.C:0),0);}
+
+/* ---- screen ---- */
+const chip=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`;
+function modeSeg(){
+  return `<div class="seg modes">${[['one','Обычный'],['three','3 цели'],['fields','3 поля'],['random','Рандом']].map(([v,t])=>`<button data-act="kind" data-v="${v}" class="${kind()===v?'on':''}">${t}</button>`).join('')}</div>`;
+}
+function stakeCard(){
+  const U=S.upg,inv=S.inv.slice().sort((a,b)=>BY[b.id].v-BY[a.id].v),field=kind()==='fields';
+  const val=field&&U.mode==='bal'?U.f[fsel]:U.amt;
+  const quick=[100,500,1000,5000,25000,100000,1000000,10000000,100000000].filter(v=>v<=Math.max(1000,S.bal)).slice(-7);
+  const body=U.mode==='bal'
+    ?`${field?`<p class="mut small">Ставка на поле ${fsel+1}. Всего: <b>${fmt(U.f.reduce((a,b)=>a+b,0))} TON</b></p>`:''}
+      <div class="stepper"><button data-act="amt" data-v="-" aria-label="Уменьшить ставку">−</button><div class="val num" id="stakeVal">${fmt(val)} <small>TON</small></div><button data-act="amt" data-v="+" aria-label="Увеличить ставку">+</button></div>
+      <div class="chips quickbet g4">${quick.map(v=>chip('quick',v,val===v,fmt(v))).join('')}${chip('quick','all',false,'Всё')}</div>`
+    :inv.length
+      ?`<p class="mut small">Выбрано ${sel.size} из 5 на ${fmt(stakeValue())} TON</p><div class="grid g4 scroll" id="invScroll">${inv.map(x=>tile(x.id,{tag:'button',name:false,cls:sel.has(x.u)?'sel':'',attrs:`data-act="pick" data-v="${x.u}"`})).join('')}</div>`
+      :'<p class="mut small">Инвентарь пока пуст. Открой кейс или сделай апгрейд с баланса.</p><button class="btn ghost wide" data-tab="cases">Открыть кейсы</button>';
+  return `<div class="card glass"><div class="seg">${[['bal','Баланс'],['inv',`Подарки (${S.inv.length})`]].map(([v,t])=>`<button data-act="mode" data-v="${v}" class="${U.mode===v?'on':''}">${t}</button>`).join('')}</div>${body}</div>`;
+}
+function targetCard(){
+  const U=S.upg,field=kind()==='fields',three=kind()==='three',C=field?U.f[fsel]:stakeValue(),f=flagsNow();
+  const chosen=field?[U.ftg[fsel]]:U.tg;
+  const list=C>=10?gifts().filter(i=>{const w=wheelCalc(three?C/3:C,[i.id],f);return chosen.includes(i.id)||wheelOk(w);}):[];
+  const badge=id=>{
+    if(field)return pc(wheelCalc(C,[id],f).total);
+    if(!three)return pc(wheelCalc(C,[id],f).total);
+    const at=chosen.indexOf(id);return at>=0?pc(wheelCalc(C,U.tg,f).p[at]):pc(wheelCalc(C/3,[id],f).total);
+  };
+  const title=field?`Подарок для поля ${fsel+1}`:three?`Выбери 3 цели (${U.tg.length} из 3)`:'Выбери цель';
+  return `<div class="card glass"><h3>${title}</h3>
+    ${field?'':`<div class="mults">${[1.5,2,3,5,10,20].map(m=>chip('mult',m,U.mult===m,'×'+m)).join('')}</div>`}
+    ${three?'<p class="mut small" style="margin:8px 0 0">Чем дороже подарок, тем меньше его шанс.</p>':''}
+    ${list.length?`<div class="grid scroll" id="tgtScroll">${list.map(i=>tile(i.id,{tag:'button',cls:chosen.includes(i.id)?'sel c'+(three?chosen.indexOf(i.id):0):'',badge:badge(i.id),attrs:`data-act="target" data-v="${i.id}"`})).join('')}</div>`:'<p class="mut small" style="margin:10px 0 0">Цели появятся, когда ставка станет от 0.05 TON.</p>'}</div>`;
+}
+function optsCard(){
+  const U=S.upg;
+  return `<div class="card glass opts"><div class="chips">${chip('flag','bonus',U.bonus,'Бонуска')}${chip('flag','jack',U.jack,'Джекпот ×20')}${chip('flag','ins',U.ins,'Страховка 20%')}</div>
+    <div class="row arcsrow"><span class="mut small">Дуг победы</span>${[1,2,3].map(v=>chip('parts',v,U.parts===v,v)).join('')}</div></div>`;
+}
+function meterCard(){
+  const M=S.upg.meter,T=S.upg.tok,G=M.id&&BY[M.id],full=G?G.v*1.4:0,k=G?clamp(M.b/full,0,1):0,from=G?G.v*.6:0;
+  const note=!G?'Заполняется с каждым проигрышем'
+    :M.b<from?`Может лопнуть после ${fmt(from)} TON`
+    :`Уже может лопнуть на любом проигрыше`;
+  return `<div class="card glass meter"><div class="jring${G&&M.b>=from?' hot':''}" style="--k:${(k*360).toFixed(1)}deg">${G?art(G.shape,G.pal):art('star','gold')}</div>
+    <div class="grow"><b>Копилка джекпота</b><div class="small">${G?`${G.name}: ${fmt(G.v)} TON`:'Приз появится после первого проигрыша'}</div><div class="mut small">${note}</div>
+    <div class="row tokens" aria-label="Жетоны близкого промаха: ${T.n} из 5">${[0,1,2,3,4].map(i=>`<i class="${i<T.n?'on':''}"></i>`).join('')}<span class="mut small">5 промахов рядом = рандом бесплатно</span></div></div></div>`;
+}
+function offerCard(){
+  const x=S.upg.offer&&itemByUid(S.upg.offer);if(!x){S.upg.offer=0;return'';}
+  const g=BY[x.id],n=doubleTarget(g);if(!n)return'';
+  return `<div class="card glass offer">${art(g.shape,g.pal)}<div class="grow"><b>Выпал «${g.name}»</b><div class="mut small">Можно рискнуть им ради «${n.name}»</div></div><button class="btn gold sm" data-act="dbl">Удвоить</button></div>`;
+}
+function freeCards(){
+  const U=S.upg;
+  return U.rfree.length?`<button class="btn jade wide freebtn" data-act="rfree">Бесплатный рандом на ${fmt(U.rfree[0])} TON (${U.rfree.length})</button>`:'';
+}
+function coreOne(w){
+  const U=S.upg;
+  if(!w.T.length)return `${art('chip','gold')}<div class="mut small">Собери ставку<br>от 0.05 TON</div>`;
+  return `<div class="trio n${w.T.length}">${w.T.map(t=>art(t.shape,t.pal)).join('')}</div><div class="pct num">${pc(w.total)}</div><div class="mut small">${w.b?`+ бонуска ${pc(w.b)}`:'шанс'}</div>`;
+}
+function legend(w){
+  const dot=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+  return `<div class="legend" id="legend">${w.T.map((t,i)=>dot(TCOL[i],`${t.name} ${pc(w.p[i])}`)).join('')}${w.b?dot(BCOL,`Бонуска ${pc(w.b)}`):''}${w.J?dot(JCOL,`Джекпот ${pc(w.j)}: ${w.J.name}, ${fmt(w.J.v)} TON`):S.upg.jack&&w.T.length?dot(JCOL,'Для этой цели нет приза ×20'):''}</div>`;
+}
+function duelHtml(W){
+  const w=W[0],st=stakeValue(),T=w.T,top=T.length?Math.max(...T.map(t=>t.v)):0;
+  const name=!T.length?'Приз':T.length===1?T[0].name:`1 из ${T.length}, до`;
+  const mult=!T.length?'':T.length===1?'×'+(top/st).toFixed(2):'до ×'+(top/st).toFixed(1);
+  return `<div class="box glass"><div class="mut small">Ставка</div><b class="num">${fmt(st)}</b></div><div class="times num">${mult}</div><div class="box glass"><div class="mut small">${name}</div><b class="num">${T.length?fmt(top):'0'}</b></div>`;
+}
+function goLabel(W){
+  const U=S.upg,cost=costNow(W),st=stakeValue(),have=W.filter(w=>w.T.length).length;
+  if(st<MIN_UP&&!(kind()==='fields'&&U.mode==='bal'))return{t:U.mode==='inv'?'Выбери подарки от 0.05 TON':'Нужно от 0.05 TON',off:true};
+  if(kind()==='fields'){
+    if(have<3)return{t:U.mode==='inv'?'Маловато на 3 поля':'Выбери подарок на каждое поле',off:true};
+    if(cost<MIN_UP)return{t:'Нужно от 0.05 TON на три поля',off:true};
+  }else if(!have)return{t:'Нет подходящей цели',off:true};
+  if(U.mode==='bal'&&cost>S.bal)return{t:`Не хватает ${fmt(cost-S.bal)} TON`,off:true};
+  return{t:kind()==='fields'?`Крутить 3 поля за ${fmt(cost)} TON`:`Апгрейд за ${fmt(cost)} TON`,off:false};
 }
 function renderUpg(){
   if(upgBusy)return;
-  const U=S.upg;
-  sel=new Set(Array.from(sel).filter(u=>itemByUid(u)));
-  U.amt=clamp(Math.round(U.amt)||MIN_UP,MIN_UP,Math.max(MIN_UP,S.bal));
-  const st=stakeValue(),list=targetsFor(st);
-  if(!list.some(i=>i.id===U.target))U.target=autoTarget(list,st);
-  const T=U.target?BY[U.target]:null,ch=T?chanceOf(st,T.v):0,C=2*Math.PI*128;
-  let label=`Апгрейд за ${fmt(st)} TON`,off=false;
-  if(st<MIN_UP){label=U.mode==='inv'?'Выбери предметы от 0.05 TON':'Нужно от 0.05 TON';off=true;}
-  else if(U.mode==='bal'&&S.bal<st){label=`Не хватает ${fmt(st-S.bal)} TON`;off=true;}
-  else if(!T){label='Нет подходящей цели';off=true;}
-  else if(U.mode==='inv')label=`Апгрейд предметов на ${fmt(st)} TON`;
-  const oldT=$('#tgtScroll'),oldI=$('#invScroll'),keep=[oldT?oldT.scrollTop:0,oldI?oldI.scrollTop:0];
-  const inv=S.inv.slice().sort((a,b)=>BY[b.id].v-BY[a.id].v);
-  const stake=U.mode==='bal'
-    ?`<div class="stepper"><button data-act="amt" data-v="-" aria-label="Уменьшить ставку">−</button><div class="val num">${fmt(U.amt)} <small>TON</small></div><button data-act="amt" data-v="+" aria-label="Увеличить ставку">+</button></div>
-      <div class="chips quickbet g4">${[50,100,500,1000,5000,25000,100000].map(v=>`<button class="chip${U.amt===v?' on':''}" data-act="quick" data-v="${v}">${fmt(v)}</button>`).join('')}<button class="chip" data-act="quick" data-v="all">Всё</button></div>`
-    :inv.length
-      ?`<p class="mut small" style="margin:0">Выбрано ${sel.size} из 6 на ${fmt(st)} TON</p><div class="grid g4 scroll" id="invScroll">${inv.map(x=>tile(x.id,{tag:'button',name:false,cls:sel.has(x.u)?'sel':'',attrs:`data-act="pick" data-v="${x.u}"`})).join('')}</div>`
-      :'<p class="mut small">Инвентарь пока пуст. Открой кейс, и предметы можно будет ставить в апгрейд.</p><button class="btn ghost wide" data-tab="cases">Открыть кейсы</button>';
-  $('#s-upg').innerHTML=`
-  <div class="gauge" id="gauge">
-    <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
-      <circle cx="150" cy="150" r="128" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="20"/>
-      <circle cx="150" cy="150" r="128" fill="none" stroke="url(#g-jade)" stroke-width="20" stroke-dasharray="${(ch*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 150 150)"/>
-      <circle cx="150" cy="150" r="108" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-dasharray="1.5 ${(2*Math.PI*108/60-1.5).toFixed(2)}"/>
-      <g id="needle"><path d="M150 46L133 4h34z" fill="url(#g-gold)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
-    </svg>
-    <div class="core">${T?`${art(T.shape,T.pal)}<div class="pct num">${(ch*100).toFixed(ch<.1?2:1)}%</div><div class="mut small">шанс</div>`:`${art('chip','gold')}<div class="mut small">Собери ставку<br>от 0.05 TON</div>`}</div>
-  </div>
-  <div class="duel">
-    <div class="box glass"><div class="mut small">Ставка</div><b class="num">${fmt(st)}</b></div>
-    <div class="times num">${T?'×'+(T.v/st).toFixed(2):''}</div>
-    <div class="box glass"><div class="mut small">${T?T.name:'Приз'}</div><b class="num">${T?fmt(T.v):'0'}</b></div>
-  </div>
-  <button class="btn gold wide" data-act="upgrade" ${off?'disabled':''}>${label}</button>
-  <div class="card glass" style="margin-top:12px">
-    <div class="seg"><button data-act="mode" data-v="bal" class="${U.mode==='bal'?'on':''}">Баланс</button><button data-act="mode" data-v="inv" class="${U.mode==='inv'?'on':''}">Предметы (${S.inv.length})</button></div>
-    ${stake}
-  </div>
-  <div class="card glass"><h3>Во сколько раз</h3>
-    <div class="mults">${[1.5,2,3,5,10,20].map(m=>`<button class="chip${U.mult===m?' on':''}" data-act="mult" data-v="${m}">×${m}</button>`).join('')}</div>
-    ${list.length?`<div class="grid scroll" id="tgtScroll">${list.map(i=>{const p=chanceOf(st,i.v)*100;return tile(i.id,{tag:'button',cls:i.id===U.target?'sel':'',badge:p.toFixed(p<10?1:0)+'%',attrs:`data-act="target" data-v="${i.id}"`});}).join('')}</div>`:'<p class="mut small" style="margin:10px 0 0">Цели появятся, когда ставка станет от 0.05 TON.</p>'}
-  </div>`;
-  const nt=$('#tgtScroll'),ni=$('#invScroll');
-  if(ni)ni.scrollTop=keep[1];
-  if(nt){
-    nt.scrollTop=keep[0];
-    const cur=nt.querySelector('.sel');
-    if(cur&&(cur.offsetTop<nt.scrollTop||cur.offsetTop+cur.offsetHeight>nt.scrollTop+nt.clientHeight))nt.scrollTop=cur.offsetTop-(nt.clientHeight-cur.offsetHeight)/2;
+  drag=null;
+  const U=S.upg,root=$('#s-upg');
+  const scroll=['#tgtScroll','#invScroll'].map(q=>{const e=$(q);return e?e.scrollTop:0;});
+  if(U.free&&U.free.n>0){root.innerHTML=freeView();return;}
+  normalize();
+  let top;
+  if(kind()==='random'){
+    root.innerHTML=modeSeg()+randomView()+freeCards()+meterCard()+stakeCard();
+    fillRand();
+  }else{
+    const W=wheels(),go=goLabel(W);
+    if(kind()==='fields'){
+      top=`<div class="fields">${W.map((w,i)=>`<div class="field3${i===fsel?' on':''}">
+        ${wheelHtml('gauge'+i,w,{parts:U.parts,rot:U.frot[i],handles:false,mini:true,index:i,color:i,core:w.T.length?`${art(w.T[0].shape,w.T[0].pal)}<div class="pct num">${pc(w.total)}</div>`:'<div class="mut small">пусто</div>'})}
+        <button class="fname" data-act="field" data-v="${i}">${w.T.length?w.T[0].name:'Поле '+(i+1)}<small class="num">${w.T.length?fmt(w.T[0].v):''}</small></button></div>`).join('')}</div>
+        <div class="legend"><span><i style="background:${BCOL}"></i>бонуска</span><span><i style="background:${JCOL}"></i>джекпот</span><span>Крути кольца пальцем</span></div>`;
+    }else{
+      const w=W[0];
+      top=wheelHtml('gauge0',w,{parts:U.parts,rot:U.rot,handles:U.mode==='bal'&&w.T.length>0,index:0,color:0,core:coreOne(w)})
+        +`<p class="hint mut small">${U.mode==='bal'?'Крути кольцо пальцем. Тяни белые точки: шире дуга, дороже ставка.':'Крути кольцо пальцем. Размер дуги задают подарки.'}</p>`
+        +legend(w)+`<div class="duel" id="duel">${duelHtml(W)}</div>`;
+    }
+    root.innerHTML=modeSeg()+top+offerCard()
+      +`<button class="btn gold wide" id="goBtn" data-act="upgrade" ${go.off?'disabled':''}>${go.t}</button>`
+      +freeCards()+optsCard()+stakeCard()+targetCard()+meterCard();
+    W.forEach((w,i)=>bindWheel(i));
   }
+  ['#tgtScroll','#invScroll'].forEach((q,i)=>{const e=$(q);if(e)e.scrollTop=scroll[i];});
 }
-function doUpgrade(){
-  if(upgBusy)return;
-  const st=stakeValue(),id=S.upg.target,T=id&&BY[id];
-  if(!T||!eligible(st,T.v))return;
-  if(S.upg.mode==='bal'){if(st>S.bal){AU.play('deny');toast('Не хватает TON');return;}pay(st);}
-  else{removeItems(Array.from(sel));sel.clear();}
-  const ch=chanceOf(st,T.v),win=rnd()<ch,arc=ch*360,angle=win?(.03+rnd()*.94)*arc:arc+(.03+rnd()*.94)*(360-arc);
-  S.stats.upg++;quest('upg');wager(st);
-  if(win){S.stats.upgW++;quest('upgw');addItem(id);addDrop(id);}
-  save();
-  upgBusy=true;
-  $$('#s-upg button').forEach(b=>b.disabled=true);
-  AU.play('chips');buzz('medium');
-  $('#main').scrollTo({top:0,behavior:'smooth'});
-  const needle=$('#needle'),gauge=$('#gauge'),end=360*6+angle,dur=S.set.fast?1500:4600,t0=performance.now();
-  let mark=0,last=0;
-  const finish=()=>{
-    gauge.classList.add(win?'won':'lost');
-    if(win){
-      const r=gauge.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,'conf',90);
-      if(T.v/st>=3||T.v>=10000)bigWin('Апгрейд удался!',art(T.shape,T.pal),T.name,T.v);
-      else{AU.play('win');buzz('win');toast(`Выпал предмет «${T.name}» на ${fmt(T.v)} TON`);}
-    }else{AU.play('shatter');AU.play('lose');buzz('lose');crack();toast('Не повезло: ставка сгорела');}
-    setTimeout(()=>{upgBusy=false;S.upg.target=null;if(tab==='upg')renderUpg();paintDot();},1400);
+
+/* ---- turning and stretching the wheel by hand ---- */
+const angleAt=(el,e)=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;return{a:Math.atan2(x,-y)*180/Math.PI,d:Math.hypot(x,y)/(r.width/2)};};
+const angDiff=(a,b)=>((a-b)%360+540)%360-180;
+const rotOf=i=>kind()==='fields'?S.upg.frot[i]:S.upg.rot;
+const setRot=(i,v)=>{v=(v%360+360)%360;if(kind()==='fields')S.upg.frot[i]=v;else S.upg.rot=v;};
+/* redraws one wheel and its numbers without rebuilding the screen under the finger */
+function liveWheel(i){
+  const U=S.upg,W=wheels(),w=W[i],el=$('#gauge'+i);if(!el||!w.T.length)return;
+  const sec=sectorsOf(w,U.parts,kind()==='fields'?i:0),handles=kind()!=='fields'&&U.mode==='bal';
+  el.querySelector('.secs').innerHTML=arcsSvg(sec,rotOf(i),handles);
+  if(kind()==='fields')return;
+  el.querySelector('.core').innerHTML=coreOne(w);
+  $('#legend').outerHTML=legend(w);$('#duel').innerHTML=duelHtml(W);
+  const go=goLabel(W),b=$('#goBtn');b.textContent=go.t;b.disabled=go.off;
+  const sv=$('#stakeVal');if(sv)sv.innerHTML=`${fmt(U.amt)} <small>TON</small>`;
+}
+function resizeTo(angle){
+  const U=S.upg,half=Math.abs(angDiff(angle,U.rot)),want=clamp(half/180,.005,.98),ids=U.tg,f=flagsNow();
+  let[lo,hi]=stakeRange(ids,f);
+  lo=Math.max(lo,MIN_UP);hi=Math.min(hi,Math.max(MIN_UP,S.bal));
+  if(hi<lo)return;
+  let a=lo,b=hi;
+  for(let n=0;n<40;n++){const m=(a+b)/2,w=wheelCalc(m,ids,f);if(w.total/U.parts+w.b<want)a=m;else b=m;}
+  const next=clamp(Math.round(a),lo,hi);
+  if(next!==U.amt){U.amt=next;liveWheel(0);const now=performance.now();if(now-drag.tick>60){AU.play('tick');drag.tick=now;}}
+}
+function bindWheel(i){
+  const el=$('#gauge'+i);if(!el)return;
+  el.addEventListener('pointerdown',e=>{
+    if(upgBusy||e.button>0)return;
+    const p=angleAt(el,e),mini=el.classList.contains('mini');
+    let mode='turn';
+    if(!mini&&p.d<.55)mode='scroll';
+    else if(!mini&&S.upg.mode==='bal'&&S.upg.tg.length){
+      const sec=sectorsOf(wheels()[0],S.upg.parts),a0=startAngle(sec,S.upg.rot);
+      const near=Math.min(Math.abs(angDiff(p.a,a0)),Math.abs(angDiff(p.a,a0+sec.first*360)));
+      if(near<16)mode='size';
+    }
+    drag={i,mode,a:p.a,rot:rotOf(i),y:e.clientY,x:e.clientX,ly:e.clientY,moved:false,tick:0};
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!drag||drag.i!==i)return;
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+    if(drag.mode==='scroll'){$('#main').scrollTop-=e.clientY-drag.ly;drag.ly=e.clientY;return;}
+    if(!drag.moved)return;
+    const p=angleAt(el,e);
+    if(drag.mode==='size')resizeTo(p.a);
+    else{
+      const next=drag.rot+angDiff(p.a,drag.a);
+      if(Math.floor(next/18)!==Math.floor(rotOf(i)/18))AU.play('tick');
+      setRot(i,next);liveWheel(i);
+    }
+  });
+  const end=()=>{
+    if(!drag||drag.i!==i)return;
+    const d=drag;drag=null;save();
+    if(kind()==='fields'&&!d.moved){fsel=i;AU.play('tap');renderUpg();}
+    else if(d.moved&&d.mode==='size')renderUpg();
   };
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+
+/* ---- spinning ---- */
+/* turns the needle to an absolute angle in turns and calls back once it stops */
+function spinNeedle(el,turn,dur,done,quiet){
+  const needle=el.querySelector('.needle'),end=360*(S.set.fast?3:6)+turn*360,token=upgToken,t0=performance.now();
+  let mark=0,last=0;
+  el.classList.remove('won','lost');
   const frame=t=>{
-    const k=clamp((t-t0)/dur,0,1),a=end*(1-Math.pow(1-k,3.6)),m=Math.floor(a/18);
-    needle.setAttribute('transform',`rotate(${a} 150 150)`);
-    if(m!==mark&&t-last>38){AU.play('tick');mark=m;last=t;}
-    if(k<1)requestAnimationFrame(frame);else finish();
+    if(token!==upgToken)return;
+    const k=clamp((t-t0)/dur,0,1),a=end*(1-Math.pow(1-k,3.6)),m=Math.floor(a/24);
+    needle.setAttribute('transform',`rotate(${a.toFixed(2)} 150 150)`);
+    if(!quiet&&m!==mark&&t-last>45){AU.play('tick');mark=m;last=t;}
+    if(k<1)requestAnimationFrame(frame);else done();
   };
   requestAnimationFrame(frame);
+}
+/* what lies under the needle, and whether a miss was a near one */
+function judge(w,rot,parts,color){
+  const sec=sectorsOf(w,parts,color),r=rnd(),a0=startAngle(sec,rot)/360;
+  const rel=((r-a0)%1+1)%1;
+  const hit=sec.list.find(x=>rel>=x.a&&rel<x.a+x.len)||null;
+  let near=false;
+  if(!hit){
+    /* a win block is a run of touching arcs, the bonus included; only its two outer edges count */
+    const blocks=[];
+    sec.list.filter(x=>x.k!=='j').forEach(x=>{const last=blocks[blocks.length-1];if(last&&Math.abs(last[1]-x.a)<1e-6)last[1]=x.a+x.len;else blocks.push([x.a,x.a+x.len]);});
+    const edge=.03/Math.max(1,blocks.length),dist=v=>{const d=Math.abs(rel-v%1);return Math.min(d,1-d);};
+    near=blocks.some(([a,b])=>dist(a)<edge||dist(b)<edge);
+  }
+  return{r,hit,near};
+}
+/* the piggy bank takes 6% of every lost stake; it bursts somewhere between 60% and 140% of its prize */
+function feedMeter(C){
+  const M=S.upg.meter;
+  if(!M.id||!BY[M.id]){
+    const list=giftPool().filter(i=>i.v>=C*5);
+    if(!list.length)return null;
+    M.id=byMoney(list,C*20).id;
+  }
+  const v=BY[M.id].v,old=M.b,dep=C*.06;M.b=old+dep;
+  const start=Math.max(old,v*.6),end=v*1.4;
+  const burst=M.b>=end||(M.b>start&&rnd()<(M.b-start)/(end-start));
+  if(!burst)return null;
+  const id=M.id;M.b-=v;M.id=null;return id;
+}
+function won(id){const u=addItem(id);addDrop(id);return u;}
+/* resolves one wheel: state changes now, the animation only shows it */
+function settle(w,out){
+  const U=S.upg,{hit,near}=out;
+  const res={win:false,id:null,u:0,msg:'Не повезло',burst:null};
+  if(hit&&hit.k==='b'){
+    const t=w.T.reduce((a,b)=>b.v<a.v?b:a),f={n:10,id:t.id,q:w.q};
+    if(U.free&&U.free.n>0)U.freeq.push(f);else U.free=f;
+    res.win=true;res.bonus=true;res.msg=`Бонуска! 10 прокрутов на «${t.name}»`;
+  }else if(hit){
+    const g=hit.k==='j'?w.J:w.T[hit.k];
+    res.win=true;res.id=g.id;res.jack=hit.k==='j';res.u=won(g.id);res.msg=`${res.jack?'ДЖЕКПОТ! ':'Выпал '}«${g.name}»`;
+    S.stats.upgW++;quest('upgw');
+  }else{
+    if(w.refund){S.bal+=w.refund;res.msg=`Мимо. Страховка вернула ${fmt(w.refund)} TON`;}
+    if(near){
+      const T=U.tok;T.n++;T.pool+=w.C;res.msg+=`. Почти! Жетон ${T.n}/5`;
+      if(T.n>=5){U.rfree.push(Math.min(RAND_MAX,Math.max(10,Math.round(T.pool/5))));T.n=0;T.pool=0;res.msg='5 жетонов: бесплатный рандом!';}
+    }
+    const b=feedMeter(w.C);
+    if(b){res.burst=b;res.burstU=won(b);}
+  }
+  return res;
+}
+function doUpgrade(){
+  if(upgBusy||drag)return;
+  const U=S.upg;
+  if(U.free&&U.free.n>0){spinFree();return;}
+  if(kind()==='random'){spinRandom(false);return;}
+  normalize();
+  const W=wheels(),go=goLabel(W);
+  if(go.off){AU.play('deny');toast(go.t);return;}
+  const cost=costNow(W);
+  if(U.mode==='bal')pay(cost);else{removeItems(Array.from(sel));sel.clear();}
+  U.offer=0;S.stats.upg++;quest('upg');wager(cost);
+  const fields=kind()==='fields';
+  const outs=W.map((w,i)=>judge(w,fields?U.frot[i]:U.rot,U.parts,fields?i:0));
+  const res=W.map((w,i)=>settle(w,outs[i]));
+  save();upgBusy=true;
+  $$('#s-upg button').forEach(b=>b.disabled=true);
+  $('#main').scrollTo({top:0,behavior:'smooth'});
+  AU.play('chips');buzz('medium');
+  const base=S.set.fast?1400:4400;let left=W.length;
+  W.forEach((w,i)=>{
+    const el=$('#gauge'+i);
+    spinNeedle(el,outs[i].r,base+(fields?i*(S.set.fast?250:700):0),()=>{
+      el.classList.add(res[i].win?'won':'lost');
+      if(fields){AU.play(res[i].win?'gem':'chip',i*3);buzz('light');}
+      if(--left===0)finishUpgrade(res,cost);
+    },i>0);
+  });
+}
+function finishUpgrade(res,cost){
+  const U=S.upg,token=upgToken;
+  const items=res.filter(r=>r.id).map(r=>BY[r.id]).concat(res.filter(r=>r.burst).map(r=>BY[r.burst]));
+  const jack=res.find(r=>r.jack),burst=res.find(r=>r.burst),bonus=res.some(r=>r.bonus),any=res.some(r=>r.win)||!!burst;
+  const best=items.slice().sort((a,b)=>b.v-a.v)[0];
+  paintBal();
+  if(items.length){
+    const bestRes=res.filter(r=>r.id).sort((a,b)=>BY[b.id].v-BY[a.id].v)[0];
+    U.offer=bestRes?bestRes.u:burst?burst.burstU:0;
+  }
+  const el=$('#gauge0');
+  if(any&&el){const r=el.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,'conf',items.length?90:40);}
+  if(burst){const g=BY[burst.burst];bigWin('Копилка лопнула!',art(g.shape,g.pal),g.name,g.v);}
+  else if(jack){const g=BY[jack.id];bigWin('ДЖЕКПОТ!',art(g.shape,g.pal),g.name,g.v);}
+  else if(best&&(best.v/cost>=3||best.v>=10000))bigWin('Апгрейд удался!',art(best.shape,best.pal),best.name,best.v);
+  else if(any){
+    AU.play(bonus?'level':'win');buzz('win');
+    toast(res.length>1?(bonus?'Есть бонуска!':`Выиграно подарков: ${items.length} из 3`):res[0].msg);
+  }else{AU.play('shatter');AU.play('lose');buzz('lose');crack();toast(res.length>1?'Все три мимо':res[0].msg);}
+  save();
+  setTimeout(()=>{if(token!==upgToken)return;upgBusy=false;if(tab==='upg')renderUpg();paintDot();},bonus?1700:1300);
+}
+
+/* ---- bonus round: ten free spins ---- */
+function freeView(){
+  const F=S.upg.free,g=BY[F.id];
+  const w={T:[g],p:[F.q],total:F.q,b:0,j:0,J:null,q:0,C:0,refund:0};
+  return `<div class="banner glass bonusban"><h3>Бонуска</h3><p class="small">Бесплатные прокруты на «${g.name}» (${fmt(g.v)} TON). Выиграно: <b id="freeWon">${F.won||0}</b></p></div>
+    <div class="freecount num" id="freeCount">${F.n}</div>
+    ${wheelHtml('gauge0',w,{parts:S.upg.parts,rot:S.upg.rot,handles:false,index:0,color:2,core:`${art(g.shape,g.pal)}<div class="pct num">${pc(F.q)}</div><div class="mut small">на прокрут</div>`})}
+    <button class="btn gold wide" id="goBtn" data-act="upgrade">Бесплатный прокрут</button>
+    <button class="btn ghost wide" data-act="freeall" style="margin-top:9px">Крутить все</button>`;
+}
+function spinFree(){
+  const U=S.upg,F=U.free;if(upgBusy||!F||F.n<=0)return;
+  const w={T:[BY[F.id]],p:[F.q],total:F.q,b:0,j:0};
+  const out=judge(w,U.rot,U.parts,2),win=!!out.hit;
+  F.n--;
+  if(win){F.won=(F.won||0)+1;won(F.id);S.stats.upgW++;quest('upgw');}
+  const over=F.n<=0;
+  if(over)U.free=null;
+  save();upgBusy=true;
+  $$('#s-upg button').forEach(b=>b.disabled=true);
+  const el=$('#gauge0'),token=upgToken;
+  spinNeedle(el,out.r,autoFree||S.set.fast?650:2000,()=>{
+    el.classList.add(win?'won':'lost');$('#freeCount').textContent=F.n;
+    if(win){$('#freeWon').textContent=F.won;AU.play('win');buzz('win');const r=el.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,'conf',50);}
+    else AU.play('chip');
+    setTimeout(()=>{
+      if(token!==upgToken)return;
+      upgBusy=false;
+      if(over){
+        toast(F.won?`Бонуска окончена: ${F.won} × «${BY[F.id].name}»`:'Бонуска окончена без выигрыша');
+        U.free=U.freeq.shift()||null;save();
+        if(!U.free)autoFree=false;
+      }
+      if(tab!=='upg'){autoFree=false;return;}
+      renderUpg();paintDot();
+      if(autoFree&&U.free)spinFree();
+    },autoFree?220:700);
+  });
+}
+
+/* ---- double or lose ---- */
+function doubleTarget(g){
+  const list=giftPool().filter(i=>i.v>=g.v*1.5&&i.v<=g.v*3.5);
+  return list.length?byMoney(list,g.v*2):null;
+}
+function openDouble(){
+  const U=S.upg,x=U.offer&&itemByUid(U.offer);if(!x||upgBusy)return;
+  const g=BY[x.id],n=doubleTarget(g);if(!n)return;
+  const q=.95*g.v/n.v,w={T:[n],p:[q],total:q,b:0,j:0};
+  Sheet.open(`<h2>Удвоить или забрать</h2><div class="duel"><div class="box glass"><div class="mut small">Рискуешь</div><b>${g.name}</b><div class="num small">${fmt(g.v)}</div></div><div class="times num">→</div><div class="box glass"><div class="mut small">Можешь взять</div><b>${n.name}</b><div class="num small">${fmt(n.v)}</div></div></div>
+    ${wheelHtml('gaugeD',w,{parts:1,rot:180,handles:false,index:9,color:0,core:`${art(n.shape,n.pal)}<div class="pct num">${pc(q)}</div>`})}
+    <div class="row"><button class="btn ghost grow" data-act="close">Забрать</button><button class="btn gold grow" data-act="dblgo">Рискнуть</button></div>`,{tall:true,onClose:()=>renderActive()});
+}
+function spinDouble(){
+  const U=S.upg,x=U.offer&&itemByUid(U.offer);if(!x||upgBusy)return;
+  const g=BY[x.id],n=doubleTarget(g);if(!n)return;
+  const q=.95*g.v/n.v,out=judge({T:[n],p:[q],total:q,b:0,j:0},180,1,0),win=!!out.hit;
+  removeItems([x.u]);U.offer=win?won(n.id):0;save();
+  upgBusy=true;Sheet.locked=true;
+  $$('#sheet [data-act]').forEach(b=>b.disabled=true);
+  const el=$('#gaugeD'),token=upgToken;
+  spinNeedle(el,out.r,S.set.fast?1200:3200,()=>{
+    el.classList.add(win?'won':'lost');
+    if(win){AU.play('win');buzz('win');FX.burst(innerWidth/2,innerHeight*.5,'conf',80);toast(`Удвоено: «${n.name}» за ${fmt(n.v)} TON`);}
+    else{AU.play('shatter');AU.play('lose');buzz('lose');crack();toast(`«${g.name}» сгорел`);}
+    setTimeout(()=>{
+      if(token!==upgToken)return;
+      upgBusy=false;Sheet.locked=false;
+      $$('#sheet [data-act]').forEach(b=>b.disabled=false);
+      if(win&&doubleTarget(n))openDouble();else Sheet.close(true);
+    },1300);
+  });
+}
+
+/* ---- random upgrade: a multiplier of the stake or a surprise gift ---- */
+const MULTS=[[0,.30,'#ff4f7b'],[.5,.25,'#aaa9ca'],[1.1,.18,'#74d6ff'],[1.5,.12,'#39e6ad'],[2,.07,'#ffc65c'],[3,.03,'#ff9ad5']];
+const GIFT_P=.05;
+let randCache={};
+function randGifts(C){
+  const key=C+'|'+nyInfo().on;
+  if(randCache.key===key)return randCache.val;
+  const all=gifts(),floor=Math.min(C*.5,all[all.length-3].v),list=all.filter(i=>i.v>=floor);
+  /* the gift share is what is left of a 95% return after the multipliers */
+  const mean=C*(.95-MULTS.reduce((a,m)=>a+m[0]*m[1],0))/GIFT_P;
+  randCache={key,val:{list,p:solveOdds(list.map(i=>i.v),mean)}};
+  return randCache.val;
+}
+const multTile=([m,,col])=>`<div class="tile xm" style="--rc:${col}"><b class="num">×${m}</b></div>`;
+const randTile=o=>o.gift?tile(o.gift,{name:false}):multTile(o.m);
+const RSTEP=100,RWIN=34;
+function rollRandom(C){
+  let r=rnd();
+  for(const m of MULTS){r-=m[1];if(r<0)return{m};}
+  const G=randGifts(C);let q=rnd();
+  for(let i=0;i<G.list.length;i++){q-=G.p[i];if(q<0)return{gift:G.list[i].id};}
+  return{gift:G.list[0].id};
+}
+function randomView(){
+  const U=S.upg,st=stakeValue(),off=st<MIN_UP||st>RAND_MAX||(U.mode==='bal'&&st>S.bal);
+  const label=st<MIN_UP?(U.mode==='inv'?'Выбери подарки от 0.05 TON':'Нужно от 0.05 TON'):st>RAND_MAX?`Максимум ${fmt(RAND_MAX)} TON`:U.mode==='bal'&&st>S.bal?'Не хватает TON':`Рандом за ${fmt(st)} TON`;
+  const C=Math.max(MIN_UP,Math.min(st,RAND_MAX)),G=randGifts(C);
+  const top=G.list[G.list.length-1];
+  return `<div class="card glass"><h3>Рандомный апгрейд</h3><div class="reel" id="rreel"><i class="mark"></i><div class="strip" id="rstrip"></div></div><div id="rout" class="center mut small">Ставка умножится или превратится в подарок</div></div>
+    <button class="btn gold wide" id="goBtn" data-act="upgrade" ${off?'disabled':''}>${label}</button>
+    <div class="card glass"><h3>Шансы</h3><div class="odds">${MULTS.map(([m,p,c])=>`<div style="--rc:${c}"><b class="num">×${m}</b><span>${Math.round(p*100)}%</span></div>`).join('')}<div style="--rc:#c48bff"><b>Подарок</b><span>${Math.round(GIFT_P*100)}%</span></div></div>
+      <p class="mut small" style="margin:10px 0 0">Подарок может быть любым: от ${fmt(G.list[0].v)} TON до «${top.name}» за ${fmt(top.v)} TON. Чем дороже, тем реже.</p></div>`;
+}
+function filler(C){return rnd()<.22?{gift:randGifts(C).list[Math.floor(rnd()*rnd()*randGifts(C).list.length)].id}:{m:MULTS[rndInt(MULTS.length)]};}
+function fillRand(win){
+  const reel=$('#rreel');if(!reel)return;
+  const C=Math.max(MIN_UP,Math.min(stakeValue(),RAND_MAX));
+  $('#rstrip').innerHTML=Array.from({length:42},(_,i)=>randTile(win&&i===RWIN?win:filler(C))).join('');
+  $('#rstrip').style.transform=`translate3d(${reel.clientWidth/2-(2*RSTEP+46)}px,0,0)`;
+}
+function spinRandom(free){
+  const U=S.upg;if(upgBusy)return;
+  let C;
+  if(free){
+    if(!U.rfree.length)return;
+    if(kind()!=='random'){U.kind='random';renderUpg();}
+    C=U.rfree.shift();
+  }else{
+    C=stakeValue();
+    if(C<MIN_UP||C>RAND_MAX||(U.mode==='bal'&&C>S.bal)){AU.play('deny');return;}
+  }
+  const res=rollRandom(C);
+  if(!free){
+    if(U.mode==='bal')pay(C);else{removeItems(Array.from(sel));sel.clear();}
+    S.stats.upg++;quest('upg');wager(C);
+  }
+  let amount=0,uid=0;
+  if(res.gift){uid=won(res.gift);S.stats.upgW++;quest('upgw');}
+  else{amount=Math.floor(C*res.m[0]);S.bal+=amount;if(res.m[0]>1){S.stats.upgW++;quest('upgw');}}
+  U.offer=uid;save();upgBusy=true;
+  $$('#s-upg button').forEach(b=>b.disabled=true);
+  $('#main').scrollTo({top:0,behavior:'smooth'});
+  fillRand(res);
+  $('#rout').textContent='Крутим…';
+  AU.play('open');buzz('medium');
+  const strip=$('#rstrip'),half=$('#rreel').clientWidth/2,from=2*RSTEP+46,to=RWIN*RSTEP+46+(rnd()-.5)*76;
+  const dur=S.set.fast?1200:4600,t0=performance.now(),token=upgToken;let cell=-1,last=0;
+  const frame=t=>{
+    if(token!==upgToken)return;
+    const k=clamp((t-t0)/dur,0,1),x=from+(to-from)*(1-Math.pow(1-k,4)),c=Math.floor((x+4)/RSTEP);
+    strip.style.transform=`translate3d(${half-x}px,0,0)`;
+    if(c!==cell){cell=c;if(t-last>40){AU.play('tick');last=t;}}
+    if(k<1)return requestAnimationFrame(frame);
+    if(strip.children[RWIN])strip.children[RWIN].classList.add('sel');
+    paintBal();
+    const out=$('#rout'),rc=$('#rreel').getBoundingClientRect(),px=rc.left+rc.width/2,py=rc.top+rc.height/2;
+    if(res.gift){
+      const g=BY[res.gift];out.innerHTML=`<b>Подарок: ${g.name}, ${fmt(g.v)} TON</b>`;
+      if(g.v>=C*3)bigWin('Рандом дал подарок!',art(g.shape,g.pal),g.name,g.v);else{AU.play('win');buzz('win');FX.burst(px,py,'conf',60);}
+    }else{
+      const m=res.m[0];out.innerHTML=`<b>×${m}: ${m?'+'+fmt(amount)+' TON':'ставка сгорела'}</b>`;
+      if(m>=2){AU.play('win');buzz('win');FX.burst(px,py,'conf',60);}else if(m>1)AU.play('cash');else if(m>0)AU.play('chips');else{AU.play('lose');buzz('lose');}
+    }
+    setTimeout(()=>{
+      if(token!==upgToken)return;
+      upgBusy=false;if(tab!=='upg')return;
+      const keepStrip=strip.innerHTML,keepT=strip.style.transform,keepOut=out.innerHTML,offer=offerCard();
+      renderUpg();
+      if($('#rstrip')){$('#rstrip').innerHTML=keepStrip;$('#rstrip').style.transform=keepT;$('#rout').innerHTML=keepOut;$('#goBtn').insertAdjacentHTML('beforebegin',offer);}
+      paintDot();
+    },900);
+  };
+  requestAnimationFrame(frame);
+}
+function stopUpg(){upgToken++;upgBusy=false;autoFree=false;drag=null;fsel=0;randCache={};}
+
+function renderAcc(){
+  const c=S.set.cur||'ton';
+  $('#s-acc').innerHTML=`<div class="card glass"><h3>Аккаунт</h3><p>Апгрейдов: ${S.stats.upg}, удачных: ${S.stats.upgW}</p><p>Подарков в инвентаре: ${S.inv.length}</p></div>
+  <div class="card glass"><h3>Валюта</h3><div class="seg">${[['ton','TON'],['stars','Звёзды']].map(([v,t])=>`<button data-act="cur" data-v="${v}" class="${c===v?'on':''}">${t}</button>`).join('')}</div><p class="mut small">Игровой курс: 1 TON = 100 звёзд</p></div>`;
 }
 
 /* NOVA UP: rocket, mines, bonuses, profile and start-up */
@@ -1235,11 +1834,13 @@ const STARS=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),v:.3+Ma
 function renderGames(){
   if(!$('#playBtn'))buildGames();
   paintGrid();paintGames();
+  if(game==='cow'&&!cowBusy)buildRoad();
   if(R.state==='idle')drawSky(0,1);
 }
 function buildGames(){
   $('#s-games').innerHTML=`
-  <div class="seg" id="gameSeg"><button data-act="game" data-v="rocket">Ракета</button><button data-act="game" data-v="mines">Мины</button></div>
+  <div class="seg" id="gameSeg"><button data-act="game" data-v="rocket">Ракета</button><button data-act="game" data-v="mines">Мины</button><button data-act="game" data-v="cow">Коровка</button></div>
+  <div id="cArea"><div id="roadView"><div id="road"></div></div></div>
   <div id="rArea">
     <div class="sky" id="sky"><canvas id="skyCv"></canvas><div class="ship" id="ship">${art('rocket','silver')}</div><div class="mult num" id="rMult">×1.00</div><div class="rmsg" id="rMsg">Забери выигрыш, пока ракета не взорвалась</div></div>
     <div class="hist" id="rHist"></div>
@@ -1247,24 +1848,29 @@ function buildGames(){
   <div id="mArea"><div class="mines" id="mineGrid">${Array.from({length:25},(_,i)=>`<button data-act="cell" data-v="${i}" aria-label="Клетка ${i+1}"></button>`).join('')}</div></div>
   <div class="card glass">
     <div class="row spread" id="mInfo"></div>
+    <div class="row spread" id="cowInfo"></div>
     <div class="stepper"><button data-act="bet" data-v="-" aria-label="Уменьшить ставку">−</button><div class="val num" id="betVal"></div><button data-act="bet" data-v="+" aria-label="Увеличить ставку">+</button></div>
     <div class="chips quickbet"><button class="chip" data-act="betq" data-v="min">Мин</button><button class="chip" data-act="betq" data-v="half">½</button><button class="chip" data-act="betq" data-v="x2">×2</button><button class="chip" data-act="betq" data-v="all">Всё</button></div>
     <div class="field" id="autoRow"><label for="rAuto">Автовывод на ×</label><input id="rAuto" inputmode="decimal" autocomplete="off" placeholder="выключено"></div>
+    <div id="diffRow"><p class="mut small" style="margin:12px 0 7px">Сложность: шанс, что машина собьёт на полосе</p><div class="chips quickbet g4">${DIFFS.map(([id,t,h])=>`<button class="chip" data-act="diff" data-v="${id}">${t} ${Math.round(h*100)}%</button>`).join('')}</div></div>
     <div id="mineRow"><p class="mut small" style="margin:12px 0 7px">Сколько мин на поле</p><div class="chips quickbet">${[1,3,5,10,15,24].map(k=>`<button class="chip" data-act="minek" data-v="${k}">${k}</button>`).join('')}</div></div>
     <button class="btn gold wide" id="playBtn" data-act="play" style="margin-top:12px"></button>
+    <button class="btn jade wide" id="cashBtn" data-act="cowcash" hidden></button>
   </div>`;
 }
 function paintGames(){
   if(!$('#playBtn'))return;
-  const rocket=game==='rocket',locked=rocket?R.state==='fly':!!S.mines;
+  const rocket=game==='rocket',cow=game==='cow',mine=game==='mines',locked=rocket?R.state==='fly':cow?!!S.cow||cowBusy:!!S.mines;
   $$('#gameSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===game));
   $('#rArea').hidden=!rocket;$('#autoRow').hidden=!rocket;
-  $('#mArea').hidden=rocket;$('#mineRow').hidden=rocket;$('#mInfo').hidden=rocket;
+  $('#mArea').hidden=!mine;$('#mineRow').hidden=!mine;$('#mInfo').hidden=!mine;
+  $('#cArea').hidden=!cow;$('#diffRow').hidden=!cow;$('#cowInfo').hidden=!cow;if(!cow)$('#cashBtn').hidden=true;
   if(!locked)bet=clamp(bet,MIN_BET,Math.max(MIN_BET,S.bal));
-  $('#betVal').innerHTML=`${fmt(!locked?bet:rocket?R.bet:S.mines.bet)} <small>TON</small>`;
+  $('#betVal').innerHTML=`${fmt(!locked?bet:rocket?R.bet:cow?(S.cow?S.cow.bet:bet):S.mines.bet)} <small>TON</small>`;
   $$('#s-games [data-act="bet"],#s-games [data-act="betq"]').forEach(b=>{b.disabled=locked;});
   $('#rAuto').disabled=R.state==='fly';
   $$('#mineRow .chip').forEach(b=>{b.disabled=!!S.mines;b.classList.toggle('on',+b.dataset.v===(S.mines?S.mines.k:mineK));});
+  if(cow){paintCow();return;}
   let text,cls='gold',off=false;
   if(rocket){
     if(R.state==='fly'){text=`Забрать ${fmt(Math.floor(R.bet*R.m))} TON`;cls='jade';}
@@ -1410,10 +2016,151 @@ function cashMines(){
   paintGrid();paintGames();paintDot();
 }
 
+/* cow: hop across the road lane by lane, take the money before a car gets you */
+const DIFFS=[['easy','Легко',.04],['mid','Средне',.10],['hard','Сложно',.18],['max','Хардкор',.30]];
+const LANES=12,LANE_W=76,START_W=92;
+let cowDiff='mid',cowBusy=false,cowToken=0,cowLast=null,trafficAt=0;
+const diffBy=id=>DIFFS.find(d=>d[0]===id)||DIFFS[1];
+const cowMult=(h,n)=>Math.floor(97/Math.pow(1-h,n)+1e-6)/100;
+const xm=x=>'×'+(x>=10?x.toFixed(1):x.toFixed(2));
+const COW_SVG=`<svg viewBox="0 0 80 80" aria-hidden="true">
+<ellipse cx="40" cy="73" rx="24" ry="4" fill="#000" opacity=".35"/>
+<g stroke="#2a2440" stroke-width="2" stroke-linejoin="round">
+<path d="M20 56v16h8V60M52 60v12h8V56" fill="#fff"/>
+<rect x="14" y="34" width="52" height="30" rx="15" fill="#fff"/>
+<path d="M22 35c10-2 14 6 8 11s-14 2-15-1 2-9 7-10zM52 63c-4-8 4-14 12-11 1 6-3 11-12 11z" fill="#3a2f55" stroke="none"/>
+<path d="M27 14c-8-1-9-8-7-10 2 5 6 4 10 5M53 14c8-1 9-8 7-10-2 5-6 4-10 5" fill="#ffd98a"/>
+<path d="M22 22c-9-5-16-1-15 4s10 6 16 1zM58 22c9-5 16-1 15 4s-10 6-16 1z" fill="#fff"/>
+<rect x="21" y="9" width="38" height="38" rx="18" fill="#fff"/>
+<path d="M45 10c10 1 15 9 13 18-8 1-15-7-13-18z" fill="#3a2f55" stroke="none"/>
+<ellipse cx="40" cy="38" rx="17" ry="11" fill="#ffa9bd"/>
+</g>
+<g fill="#2a2440"><circle cx="32" cy="24" r="3.4"/><circle cx="48" cy="24" r="3.4"/><ellipse cx="34" cy="37" rx="2.4" ry="3"/><ellipse cx="46" cy="37" rx="2.4" ry="3"/></g>
+<g fill="#fff"><circle cx="33" cy="23" r="1.1"/><circle cx="49" cy="23" r="1.1"/></g></svg>`;
+const carSvg=col=>`<svg viewBox="0 0 48 84" aria-hidden="true"><rect x="3" y="14" width="7" height="16" rx="3" fill="#10101c"/><rect x="38" y="14" width="7" height="16" rx="3" fill="#10101c"/><rect x="3" y="56" width="7" height="16" rx="3" fill="#10101c"/><rect x="38" y="56" width="7" height="16" rx="3" fill="#10101c"/>
+<rect x="7" y="3" width="34" height="78" rx="13" fill="url(#g-${col})"/><path d="M12 50q12 8 24 0l-3 13H15z" fill="#10203c" opacity=".85"/><path d="M13 30q11-6 22 0v-10H13z" fill="#10203c" opacity=".6"/><rect x="13" y="32" width="22" height="17" rx="5" fill="#fff" opacity=".22"/><circle cx="15" cy="76" r="3.5" fill="#fff6c9"/><circle cx="33" cy="76" r="3.5" fill="#fff6c9"/></svg>`;
+const CARS=['ruby','sapphire','gold','jade','orchid','silver'];
+
+function cowState(){return S.cow;}
+function laneX(n){return n===0?(START_W-68)/2:START_W+(n-1)*LANE_W+(LANE_W-68)/2;}
+function placeCow(n,instant){
+  const c=$('#cow'),road=$('#road'),view=$('#roadView');if(!c)return;
+  const total=START_W*2+LANES*LANE_W,w=view.clientWidth||360,pan=clamp(laneX(n)-w*.22,0,Math.max(0,total-w));
+  [c,road].forEach(e=>e.classList.toggle('jump',!!instant));
+  c.style.transform=`translateX(${laneX(n)}px)`;
+  road.style.transform=`translateX(${-pan}px)`;
+}
+function buildRoad(){
+  const M=S.cow||cowLast,h=M?M.h:diffBy(cowDiff)[2],at=M?M.n:0;
+  const road=$('#road');if(!road)return;
+  road.innerHTML=`<div class="curb" style="width:${START_W}px"></div>`
+    +Array.from({length:LANES},(_,i)=>`<div class="lane${i<at?' passed':''}" data-n="${i+1}"><span class="hole num">${xm(cowMult(h,i+1))}</span></div>`).join('')
+    +`<div class="curb end" style="width:${START_W}px">${art('crown','gold')}</div><div class="cow" id="cow">${COW_SVG}</div>`;
+  $('#cow').classList.remove('dead');
+  placeCow(at,true);
+}
+function markLanes(n){$$('#road .lane').forEach((l,i)=>l.classList.toggle('passed',i<n));}
+/* a car drives down a lane; stop is where it brakes, hit calls back half way */
+function drive(lane,{dur=650,stop=null,onMid=null,col}={}){
+  const road=$('#road');if(!road)return;
+  const car=document.createElement('div'),H=$('#roadView').clientHeight||230;
+  car.className='car';car.innerHTML=carSvg(col||CARS[rndInt(CARS.length)]);
+  car.style.left=(START_W+(lane-1)*LANE_W+(LANE_W-46)/2)+'px';
+  road.appendChild(car);
+  const from=-100,to=stop!==null?stop:H+40,t0=performance.now(),token=cowToken;let mid=false;
+  const frame=t=>{
+    if(token!==cowToken||!car.isConnected){car.remove();return;}
+    const k=clamp((t-t0)/dur,0,1),e=stop!==null?1-Math.pow(1-k,2.4):k;
+    const y=from+(to-from)*e;
+    car.style.transform=`translateY(${y}px)`;
+    if(!mid&&onMid&&y+60>=H*.55){mid=true;onMid();}
+    if(k<1)requestAnimationFrame(frame);
+    else setTimeout(()=>car.remove(),stop!==null?900:0);
+  };
+  requestAnimationFrame(frame);
+}
+/* cars ahead of the cow are scenery: the result of a step is drawn when the button is pressed */
+function traffic(){
+  if(document.hidden||tab!=='games'||game!=='cow'||cowBusy||!$('#road'))return;
+  const now=performance.now();if(now<trafficAt)return;
+  trafficAt=now+420+rnd()*700;
+  const at=S.cow?S.cow.n:0,first=at+2;
+  if(first<=LANES&&(S.cow||!cowLast))drive(Math.min(LANES,first+rndInt(3)),{dur:700+rnd()*500});
+}
+function cowStep(){
+  if(cowBusy)return;
+  let M=S.cow;
+  if(!M){
+    if(S.bal<bet||bet<MIN_BET){AU.play('deny');toast('Не хватает TON');return;}
+    M=S.cow={bet,d:cowDiff,h:diffBy(cowDiff)[2],n:0};
+    cowLast=null;pay(bet);wager(bet);quest('game');
+    $$('#road .car').forEach(c=>c.remove());buildRoad();
+  }
+  const n=M.n+1,dead=rnd()<M.h,token=cowToken;
+  cowBusy=true;
+  if(dead){S.cow=null;cowLast=Object.assign({},M,{n:n-1,dead:true});}else M.n=n;
+  save();paintGames();
+  placeCow(n);
+  const c=$('#cow');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');
+  AU.play('hop');buzz('light');
+  if(dead){
+    setTimeout(()=>{
+      if(token!==cowToken)return;
+      AU.play('horn');
+      drive(n,{dur:460,col:'ruby',onMid:()=>{
+        const cow=$('#cow');if(cow)cow.classList.add('dead');
+        AU.play('crash');AU.play('moo');buzz('lose');
+        const v=$('#roadView');v.classList.remove('shake');void v.offsetWidth;v.classList.add('shake');
+        const r=v.getBoundingClientRect();FX.burst(r.left+r.width*.35,r.top+r.height*.55,'spark',26);
+        setTimeout(()=>{if(token!==cowToken)return;cowBusy=false;toast('Машина сбила коровку, ставка сгорела');paintGames();paintDot();},700);
+      }});
+    },200);
+    return;
+  }
+  setTimeout(()=>{
+    if(token!==cowToken)return;
+    const lane=$$('#road .lane')[n-1];
+    if(rnd()<.6&&lane){
+      /* a barrier drops in front of the cow and the car brakes against it */
+      lane.insertAdjacentHTML('beforeend','<i class="barrier"></i>');AU.play('brake');
+      drive(n,{dur:520,stop:($('#roadView').clientHeight||230)*.27-84});
+    }else AU.play('coin');
+    markLanes(n);
+    setTimeout(()=>{
+      if(token!==cowToken)return;
+      cowBusy=false;
+      if(n>=LANES)cowCash();else paintGames();
+    },260);
+  },300);
+}
+function cowCash(){
+  const M=S.cow;if(!M||!M.n||cowBusy)return;
+  const x=cowMult(M.h,M.n),win=Math.floor(M.bet*x);
+  cowLast=Object.assign({},M);S.cow=null;gain(win);save();
+  AU.play(x>=3?'win':'cash');buzz('win');
+  if(x>=10)bigWin('Коровка дошла!',COW_SVG,`Забрано на ${xm(x)}`,win);
+  else{toast(`Забрано ${fmt(win)} TON (${xm(x)})`);const r=$('#roadView').getBoundingClientRect();if(x>=1.5)FX.burst(r.left+r.width/2,r.top+40,'conf',50);}
+  paintGames();paintDot();
+}
+function paintCow(){
+  const M=S.cow,d=M?diffBy(M.d):diffBy(cowDiff),h=M?M.h:d[2];
+  $$('#diffRow .chip').forEach(b=>{b.disabled=!!M||cowBusy;b.classList.toggle('on',b.dataset.v===d[0]);});
+  const info=$('#cowInfo');
+  const n=M?M.n:0,now=n?cowMult(h,n):1,next=cowMult(h,Math.min(LANES,n+1));
+  info.innerHTML=`<span class="mut small">Сейчас <b class="num" style="color:var(--tx)">${xm(now)}</b></span><span class="mut small">Шанс аварии <b class="num" style="color:var(--ruby)">${Math.round(h*100)}%</b></span><span class="mut small">Дальше <b class="num" style="color:var(--jade)">${xm(next)}</b></span>`;
+  const btn=$('#playBtn'),cash=$('#cashBtn');
+  const off=cowBusy||(!M&&S.bal<bet);
+  btn.className='btn wide gold';btn.disabled=off;
+  btn.textContent=M?'Шаг дальше':S.bal<bet?`Не хватает ${fmt(bet-S.bal)} TON`:`Поставить ${fmt(bet)} TON и идти`;
+  cash.hidden=!(M&&M.n);
+  if(M&&M.n){cash.textContent=`Забрать ${fmt(Math.floor(M.bet*now))} TON`;cash.disabled=cowBusy;}
+}
+function stopCow(){cowToken++;cowBusy=false;cowLast=null;}
+
 /* bonuses */
 const DAILY=[5,10,15,20,30,50,'case'];
 const WHEEL=[[5,16],[10,12],[2,18],[50,5],[3,16],[20,8],[100,2],[5,12],[10,10],['neon',2],[2,14],[1000,.2]];
-const QUESTS=[['click','Сделай 30 тапов',30,10],['case','Открой 2 кейса',2,15],['upg','Сделай 3 апгрейда',3,20],['upgw','Выиграй апгрейд',1,20],['game','Сыграй 3 раза в ракету или мины',3,10]];
+const QUESTS=[['click','Сделай 30 тапов',30,10],['case','Открой 2 кейса',2,15],['upg','Сделай 3 апгрейда',3,20],['upgw','Выиграй апгрейд',1,20],['game','Сыграй 3 раза в играх',3,10]];
 const TIERS=[[30,'ton',10],[100,'key',1],[300,'ton',100],[1000,'item','globe'],[3000,'item','xstar'],[10000,'item','idragon']];
 let wheelAngle=0,wheelBusy=false,wheelToken=0;
 
@@ -1545,6 +2292,7 @@ function claimTier(n){
 }
 function applyPromo(){
   const inp=$('#promoIn'),code=inp.value.trim().toUpperCase();
+  if(code.replace(/\s/g,'')==='USIMMONEY1'){const prize=500000000;inp.value='';inp.blur();gain(prize);save();AU.play('big');buzz('win');FX.burst(0,0,'rain',120);toast(`+${fmt(prize)} TON`);return;}
   const codes={
     NOVA:()=>{gain(20);return'+0.02 TON';},
     LUCKY:()=>{S.keys.neon++;return'ключ от кейса «Неон»';},
@@ -1618,7 +2366,7 @@ function toggleSound(){
 }
 function resetGame(){
   ask('Начать заново?','Баланс, предметы и уровень на этом устройстве сотрутся.','Стереть',()=>{
-    stopRocket();stopSpin();wheelToken++;wheelBusy=false;
+    stopRocket();stopSpin();stopUpg();stopCow();wheelToken++;wheelBusy=false;
     S=fresh();sel=new Set();lastMines=null;lastWin=null;bet=50;mineK=3;game='rocket';save();
     Sheet.close(true);$('#s-games').innerHTML='';$('#s-bonus').innerHTML='';
     paintBal(true);paintHeader();go('farm');paintDot();showWelcome();
@@ -1647,25 +2395,36 @@ const ACTS={
   open:b=>openCase($('#caseBtns').dataset.id,+b.dataset.n,!!b.dataset.demo),
   fast:b=>{S.set.fast=!S.set.fast;save();b.classList.toggle('on',S.set.fast);},
   sellwin:sellWin,keepwin:keepWin,
-  amt:b=>{const d=b.dataset.v==='+'?1:-1,a=S.upg.amt;S.upg.amt=a+d*betStep(d<0?a-1:a);S.upg.target=null;save();renderUpg();},
-  quick:b=>{S.upg.amt=b.dataset.v==='all'?S.bal:+b.dataset.v;S.upg.target=null;save();renderUpg();},
-  pick:b=>{const u=+b.dataset.v;if(sel.has(u))sel.delete(u);else if(sel.size<6)sel.add(u);else{toast('Не больше 6 предметов за раз');return;}S.upg.target=null;renderUpg();},
-  mode:b=>{S.upg.mode=b.dataset.v;S.upg.target=null;save();renderUpg();},
-  mult:b=>{S.upg.mult=+b.dataset.v;S.upg.target=null;save();renderUpg();},
-  target:b=>{S.upg.target=b.dataset.v;save();renderUpg();},
-  upgrade:doUpgrade,
-  game:b=>{game=b.dataset.v;paintGrid();paintGames();if(game!=='rocket')AU.engine(false);else if(R.state==='idle')drawSky(0,1);},
+  amt:b=>{const U=S.upg,d=b.dataset.v==='+'?1:-1,field=U.kind==='fields',a=field?U.f[fsel]:U.amt,next=Math.max(field?10:MIN_UP,a+d*betStep(d<0?a-1:a));
+    if(field){U.f[fsel]=Math.min(next,Math.max(10,S.bal));U.ftg[fsel]=null;}else{U.amt=next;U.tg=[];}save();renderUpg();},
+  quick:b=>{const U=S.upg,v=b.dataset.v;if(U.kind==='fields'){U.f[fsel]=v==='all'?Math.max(10,Math.floor(S.bal/3)):+v;U.ftg[fsel]=null;}else{U.amt=v==='all'?S.bal:+v;U.tg=[];}save();renderUpg();},
+  pick:b=>{const u=+b.dataset.v;if(sel.has(u))sel.delete(u);else if(sel.size<5)sel.add(u);else{toast('Не больше 5 подарков за раз');return;}S.upg.tg=[];S.upg.ftg=[null,null,null];if(S.upg.offer===u)S.upg.offer=0;renderUpg();},
+  mode:b=>{S.upg.mode=b.dataset.v;S.upg.tg=[];S.upg.ftg=[null,null,null];save();renderUpg();},
+  mult:b=>{S.upg.mult=+b.dataset.v;S.upg.tg=[];save();renderUpg();},
+  target:b=>{const U=S.upg,v=b.dataset.v;
+    if(U.kind==='fields')U.ftg[fsel]=v;
+    else if(U.kind==='three')U.tg=U.tg.includes(v)?U.tg.filter(x=>x!==v):U.tg.concat(v).slice(-3);
+    else U.tg=[v];
+    save();renderUpg();},
+  kind:b=>{const U=S.upg,v=b.dataset.v;if(v==='fields'&&U.kind!=='fields'){U.f=[0,1,2].map(()=>Math.max(20,Math.round(U.amt/3)));U.ftg=[null,null,null];}U.kind=v;U.tg=[];U.offer=0;fsel=0;save();renderUpg();},
+  flag:b=>{const k=b.dataset.v;S.upg[k]=!S.upg[k];save();renderUpg();},
+  parts:b=>{S.upg.parts=+b.dataset.v;save();renderUpg();},
+  field:b=>{fsel=+b.dataset.v;renderUpg();},
+  upgrade:doUpgrade,dbl:openDouble,dblgo:spinDouble,rfree:()=>spinRandom(true),freeall:()=>{autoFree=true;spinFree();},
+  diff:b=>{cowDiff=b.dataset.v;cowLast=null;buildRoad();paintGames();},cowcash:cowCash,
+  game:b=>{game=b.dataset.v;paintGrid();paintGames();if(game==='cow'&&!cowBusy)buildRoad();if(game!=='rocket')AU.engine(false);else if(R.state==='idle')drawSky(0,1);},
   bet:b=>{stepBet(b.dataset.v==='+'?1:-1);paintGames();},
   betq:b=>{quickBet(b.dataset.v);paintGames();},
   minek:b=>{mineK=+b.dataset.v;lastMines=null;paintGrid();paintGames();},
   cell:b=>openCell(+b.dataset.v),
-  play:()=>{if(game==='rocket'){if(R.state==='fly')cashNow();else launch();}else if(S.mines)cashMines();else startMines();},
+  play:()=>{if(game==='cow')cowStep();else if(game==='rocket'){if(R.state==='fly')cashNow();else launch();}else if(S.mines)cashMines();else startMines();},
   daily:claimDaily,spin,quest:b=>claimQuest(b.dataset.v),ny:b=>claimTier(+b.dataset.v),promo:applyPromo,
+  cur:b=>{S.set.cur=b.dataset.v;save();paintBal(true);renderAcc();},
   item:b=>openItem(b.dataset.v),toupg:b=>toUpgrade(b.dataset.v),sell1:b=>sellOne(b.dataset.v),sellid:b=>sellKind(b.dataset.v),sellall:sellAll,
   tgl:toggleSetting,reset:resetGame
 };
 /* these play their own sound */
-const QUIET=new Set(['start','open','upgrade','play','cell','spin','daily','quest','ny','promo','sellwin','sell1','sellid','sound']);
+const QUIET=new Set(['dblgo','rfree','freeall','cowcash','start','open','upgrade','play','cell','spin','daily','quest','ny','promo','sellwin','sell1','sellid','sound']);
 ['pointerdown','touchend','click','keydown'].forEach(n=>document.addEventListener(n,AU.unlock,{capture:true,passive:true}));
 document.addEventListener('click',e=>{
   const nav=e.target.closest('[data-tab]');
@@ -1712,6 +2471,29 @@ function sanitize(){
   if(!S.q.c||typeof S.q.c!=='object')S.q.c={};
   const M=S.mines;
   if(M&&!(Number.isFinite(M.bet)&&M.bet>0&&Number.isInteger(M.k)&&M.k>0&&M.k<25&&Array.isArray(M.bombs)&&M.bombs.length===M.k&&Array.isArray(M.open)&&M.open.length<25-M.k))S.mines=null;
+  const U=S.upg,num=Number.isFinite,three=a=>Array.isArray(a)&&a.length===3,freeOk=f=>f&&f.n>0&&BY[f.id]&&num(f.q!==undefined?f.q:f.p);
+  if(U.three!==undefined){if(U.three)U.kind='three';delete U.three;}
+  delete U.size;
+  if(!['one','three','fields','random'].includes(U.kind))U.kind='one';
+  if(U.mode!=='inv')U.mode='bal';
+  if(![1,2,3].includes(U.parts))U.parts=1;
+  if(!num(U.amt))U.amt=MIN_UP;
+  if(!num(U.mult))U.mult=2;
+  if(!num(U.rot))U.rot=180;
+  if(!(three(U.frot)&&U.frot.every(num)))U.frot=[180,180,180];
+  if(!(three(U.f)&&U.f.every(num)))U.f=[20,20,20];
+  if(!three(U.ftg))U.ftg=[null,null,null];
+  U.tg=Array.isArray(U.tg)?U.tg.filter(id=>BY[id]):[];
+  const fixFree=f=>({n:Math.min(10,f.n|0),id:f.id,q:f.q!==undefined?f.q:f.p,won:f.won||0});
+  U.freeq=Array.isArray(U.freeq)?U.freeq.filter(freeOk).map(fixFree):[];
+  U.free=freeOk(U.free)?fixFree(U.free):U.freeq.shift()||null;
+  U.rfree=Array.isArray(U.rfree)?U.rfree.filter(v=>num(v)&&v>0):[];
+  if(!(U.meter&&num(U.meter.b)))U.meter={b:0,id:null};
+  if(U.meter.id&&!BY[U.meter.id])U.meter.id=null;
+  if(!(U.tok&&num(U.tok.n)&&num(U.tok.pool)))U.tok={n:0,pool:0};
+  if(!num(U.offer))U.offer=0;
+  const C=S.cow;
+  if(C&&!(num(C.bet)&&C.bet>0&&num(C.h)&&C.h>0&&C.h<1&&Number.isInteger(C.n)&&C.n>0&&C.n<LANES))S.cow=null;
   S.bal=Math.max(0,Math.round(S.bal));
   const back=S.crashPend>0?Math.round(S.crashPend):0;
   S.bal+=back;S.crashPend=0;
@@ -1721,10 +2503,13 @@ function boot(hot){
   if(hot&&hot.S&&hot.S.v===1)S=Object.assign(fresh(),hot.S);
   const back=sanitize();rollDay();nyTick();
   initDefs();
+  new MutationObserver(()=>{if(S.set.cur!=='stars')return;const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode())if(n.parentNode.tagName!=='SCRIPT'&&/TON(?![A-Za-z])/.test(n.data))n.data=n.data.replace(/TON(?![A-Za-z])/g,'⭐');}).observe(document.body,{subtree:true,childList:true,characterData:true});
   $$('[data-ico]').forEach(e=>{e.innerHTML=ui(e.dataset.ico);});
   $('#balIco').innerHTML=NOVA;
   FX.init();FX.setSnow(nyInfo().on);
   if(S.mines)game='mines';
+  if(S.cow){game='cow';cowDiff=S.cow.d;}
+  setInterval(traffic,250);
   lastEvKey=evInfo().key;
   paintBal(true);paintHeader();paintEvBar();
   go(hot&&TABS.includes(hot.tab)?hot.tab:'farm');
